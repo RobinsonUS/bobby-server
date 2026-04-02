@@ -98,3 +98,14 @@ io.on('connection', (socket) => {
 httpServer.listen(3000, () => {
   console.log('Serveur démarré sur le port 3000')
 })
+
+const https = require('https')
+
+// Keep-alive : se ping toutes les 10 minutes
+setInterval(() => {
+  https.get('https://bobby-server.onrender.com', (res) => {
+    console.log('Keep-alive ping:', res.statusCode)
+  }).on('error', (e) => {
+    console.error('Keep-alive error:', e.message)
+  })
+}, 10 * 60 * 1000)
